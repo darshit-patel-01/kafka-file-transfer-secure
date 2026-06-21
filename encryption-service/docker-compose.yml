@@ -1,0 +1,18 @@
+services:
+  encryption-service:
+    build:
+      context: .
+      args:
+        APP_ENV: ${APP_ENV:-prod}
+    image: encryption-service:prod
+    container_name: encryption-service
+    environment:
+      - APP_ENV=${APP_ENV:-prod}
+    ports:
+      - "5000:5000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true

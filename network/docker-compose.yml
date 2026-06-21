@@ -1,0 +1,11 @@
+services:
+  network-init:
+    image: alpine
+    command: echo "Network created successfully"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    name: app-network
+    driver: bridge
